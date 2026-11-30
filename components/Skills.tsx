@@ -15,7 +15,7 @@ export default function Skills() {
       <Reveal><span className="kick">Toolbox</span></Reveal>
       <Reveal><h2>Languages and tools I build with</h2></Reveal>
       <h3 className="sub">Languages</h3><Wall items={LANGS} />
-      <h3 className="sub">Frameworks and tools</h3><Wall items={TOOLS} />
+      <h3 className="sub">Tools and platforms</h3><Wall items={TOOLS} />
     </div></section>
   )
 }

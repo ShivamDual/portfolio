@@ -5,7 +5,7 @@ export default function Navbar() {
   return (
     <header className="bar">
       <a className="mark" href="#top"><span className="flags" aria-hidden="true"><Flags /></span>Shivam Raut</a>
-      <nav><a href="#work">Work</a><a href="#recognition">Recognition</a><a href="#journey">Journey</a></nav>
+      <nav><a href="#about">About</a><a href="#work">Work</a><a href="#recognition">Recognition</a><a href="#journey">Journey</a></nav>
       <a className="btn pri" href="#contact">Contact</a>
     </header>
   )

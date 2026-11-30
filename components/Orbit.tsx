@@ -1,8 +1,8 @@
 import Icon from './Icon'
 import type { Skill } from '@/constants/data'
 
-const INNER: Skill[] = [{ n: 'Python', icon: 'python' }, { n: 'JavaScript', icon: 'javascript' }, { n: 'React', icon: 'react' }, { n: 'Three.js', icon: 'threedotjs' }, { n: 'Django', icon: 'django' }, { n: 'Git', icon: 'git' }]
-const OUTER: Skill[] = [{ n: 'Next.js', icon: 'nextdotjs' }, { n: 'C++', icon: 'cplusplus' }, { n: 'Unity', icon: 'unity' }, { n: 'Go', icon: 'go' }, { n: 'OpenCV', icon: 'opencv' }, { n: 'Blender', icon: 'blender' }, { n: 'Linux', icon: 'linux' }, { n: 'Node.js', icon: 'nodedotjs' }]
+const INNER: Skill[] = [{ n: 'Python', icon: 'python' }, { n: 'JavaScript', icon: 'javascript' }, { n: 'C', icon: 'c' }, { n: 'C#', mono: 'C#' }, { n: 'HTML', icon: 'html5' }, { n: 'CSS', icon: 'css' }]
+const OUTER: Skill[] = [{ n: 'Node.js', icon: 'nodedotjs' }, { n: 'Unity', icon: 'unity' }, { n: 'Android Studio', icon: 'androidstudio' }, { n: 'Blender', icon: 'blender' }, { n: 'Git', icon: 'git' }, { n: 'GitHub', icon: 'github' }, { n: 'Fedora Linux', icon: 'fedora' }, { n: 'Unreal Engine 4', icon: 'unrealengine' }]
 
 const Ring = ({ items, r, cls }: { items: Skill[]; r: number; cls: string }) => (
   <div className={`ring ${cls}`} style={{ ['--r' as string]: `${r}%` }}>

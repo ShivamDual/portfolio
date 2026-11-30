@@ -1,3 +1,7 @@
+/** Put a photo in public/img (e.g. '/img/shivam.jpg') and set this to show it in the About section. */
+export const PHOTO: string | null = null
+export const RESUME = '/Shivam_Prasad_Raut_Resume.pdf'
+
 export const SITE = {
   name: 'Shivam Prasad Raut',
   email: 'shivamraut421@gmail.com',
@@ -7,14 +11,12 @@ export const SITE = {
 
 export type Skill = { n: string; icon?: string; mono?: string }
 export const LANGS: Skill[] = [
-  { n: 'Python', icon: 'python' }, { n: 'JavaScript', icon: 'javascript' }, { n: 'C', icon: 'c' }, { n: 'C++', icon: 'cplusplus' },
-  { n: 'C#', mono: 'C#' }, { n: 'Java', icon: 'openjdk' }, { n: 'Go', icon: 'go' }, { n: 'SQL', mono: 'SQL' },
-  { n: 'HTML', icon: 'html5' }, { n: 'CSS', icon: 'css' },
+  { n: 'Python', icon: 'python' }, { n: 'JavaScript', icon: 'javascript' }, { n: 'C', icon: 'c' },
+  { n: 'C#', mono: 'C#' }, { n: 'HTML', icon: 'html5' }, { n: 'CSS', icon: 'css' },
 ]
 export const TOOLS: Skill[] = [
-  { n: 'React', icon: 'react' }, { n: 'Next.js', icon: 'nextdotjs' }, { n: 'Node.js', icon: 'nodedotjs' }, { n: 'Django', icon: 'django' },
-  { n: 'Three.js', icon: 'threedotjs' }, { n: 'OpenCV', icon: 'opencv' }, { n: 'YOLOv8', mono: 'YOLO' }, { n: 'Unity', icon: 'unity' },
-  { n: 'Android Studio', icon: 'androidstudio' }, { n: 'Blender', icon: 'blender' }, { n: 'Git', icon: 'git' }, { n: 'GitHub', icon: 'github' }, { n: 'Linux', icon: 'linux' },
+  { n: 'Node.js', icon: 'nodedotjs' }, { n: 'Unity', icon: 'unity' }, { n: 'Android Studio', icon: 'androidstudio' }, { n: 'Blender', icon: 'blender' },
+  { n: 'Git', icon: 'git' }, { n: 'GitHub', icon: 'github' }, { n: 'Fedora Linux', icon: 'fedora' }, { n: 'Unreal Engine 4', icon: 'unrealengine' },
 ]
 export const LAKES = ['Imja Tsho', 'Tsho Rolpa', 'Thulagi', 'Lower Barun', 'Lumding', 'Hongu']
 

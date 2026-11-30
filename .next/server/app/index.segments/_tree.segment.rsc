@@ -1,0 +1,10 @@
+:HL["/_next/static/chunks/3h4c5nie8gnrq.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap","style"]
+:HL["/img/sar-banner.svg","image"]
+:HL["/img/sar-logo.png","image"]
+:HL["/img/shiksha-home.jpg","image"]
+:HL["/img/shiksha-term.jpg","image"]
+:HL["/img/shiksha-dash.jpg","image"]
+:HL["/img/splasob.jpg","image"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"11oUWD1nihtYNFVhfM0Yn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
