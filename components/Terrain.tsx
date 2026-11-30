@@ -33,12 +33,12 @@ export default function Terrain() {
     const BG = 0x060d1c
     renderer.setClearColor(BG)
     const scene = new THREE.Scene()
-    scene.fog = new THREE.FogExp2(BG, small ? 0.0125 : 0.0105)
+    scene.fog = new THREE.FogExp2(BG, small ? 0.0095 : 0.0078)
     const cam = new THREE.PerspectiveCamera(55, 1, 0.5, 900)
 
     const C = small ? 100 : 170, R = small ? 56 : 96
     const pos = new Float32Array(C * R * 3), col = new Float32Array(C * R * 3)
-    const lo = new THREE.Color(0x2a5560), hi = new THREE.Color(0xeaf0f1), tmp = new THREE.Color()
+    const lo = new THREE.Color(0x3fb7c4), hi = new THREE.Color(0xeaf0f1), tmp = new THREE.Color()
     for (let j = 0; j < R; j++) for (let i = 0; i < C; i++) {
       const x = -130 + 260 * i / (C - 1), z = -170 + 210 * j / (R - 1), h = H(x, z), k = (j * C + i) * 3
       pos[k] = x; pos[k + 1] = h; pos[k + 2] = z
@@ -59,7 +59,7 @@ export default function Terrain() {
     const terrain = new THREE.Group(); terrain.add(solid, lines); scene.add(terrain)
 
     const water = new THREE.Mesh(new THREE.PlaneGeometry(500, 500).rotateX(-Math.PI / 2),
-      new THREE.MeshBasicMaterial({ color: 0x4fe3d0, transparent: true, opacity: 0.36, depthWrite: false, side: THREE.DoubleSide }))
+      new THREE.MeshBasicMaterial({ color: 0x4fe3d0, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide }))
     water.renderOrder = 2; scene.add(water)
 
     const N = small ? 700 : 1700, sp = new Float32Array(N * 3)
@@ -71,6 +71,20 @@ export default function Terrain() {
     const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xcfe3e8, size: small ? 1.3 : 1.6, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.85 }))
     scene.add(stars)
 
+
+    const tex = (stops: [number, string][]) => {
+      const c = document.createElement('canvas'); c.width = c.height = 256
+      const g = c.getContext('2d')!, gr = g.createRadialGradient(128, 128, 0, 128, 128, 128)
+      stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, 256, 256)
+      return new THREE.CanvasTexture(c)
+    }
+    const sprite = (t: THREE.Texture, s: number, x: number, y: number, z: number, o: number) => {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }))
+      sp.scale.set(s, s, 1); sp.position.set(x, y, z); scene.add(sp); return sp
+    }
+    sprite(tex([[0, 'rgba(79,227,208,.9)'], [0.4, 'rgba(40,120,160,.35)'], [1, 'rgba(6,13,28,0)']]), 520, 0, 40, -185, 0.55)
+    sprite(tex([[0, 'rgba(255,185,77,.55)'], [1, 'rgba(255,185,77,0)']]), 150, 70, 62, -190, 0.9)
+    sprite(tex([[0, '#fff'], [0.55, 'rgba(255,248,230,.95)'], [0.6, 'rgba(255,248,230,0)']]), 30, 70, 62, -189, 1)
     const lakeA = new THREE.Color(0x4fe3d0), lakeB = new THREE.Color(0xff5a78), lakeC = new THREE.Color()
     let mx = 0, my = 0, cx = 0, cy = 0, target = 0, prog = 0, raf = 0
     const t0 = performance.now()

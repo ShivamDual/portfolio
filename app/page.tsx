@@ -2,6 +2,7 @@ import Terrain from '@/components/Terrain'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import Skills from '@/components/Skills'
+import Radar from '@/components/Radar'
 import Projects from '@/components/Projects'
 import Recognition from '@/components/Recognition'
 import Journey from '@/components/Journey'
@@ -15,6 +16,7 @@ export default function Page() {
       <main>
         <Hero />
         <Skills />
+        <Radar />
         <Projects />
         <Recognition />
         <Journey />

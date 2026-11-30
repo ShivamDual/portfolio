@@ -5,19 +5,18 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/spdr7/',
 }
 
-export type Skill = { t: string; n: string; c: string }
-export const SKILLS_A: Skill[] = [
-  { t: 'PY', n: 'Python', c: '#ffd343' }, { t: 'JS', n: 'JavaScript', c: '#f7df1e' }, { t: 'C', n: 'C', c: '#659ad2' },
-  { t: 'C+', n: 'C++', c: '#6a9fd8' }, { t: 'C#', n: 'C#', c: '#a179dc' }, { t: 'JV', n: 'Java', c: '#f89820' },
-  { t: 'GO', n: 'Go', c: '#00add8' }, { t: 'SQ', n: 'SQL', c: '#f29111' }, { t: 'H5', n: 'HTML and CSS', c: '#ff6a3d' },
-  { t: 'ND', n: 'Node.js', c: '#6cc24a' },
+export type Skill = { n: string; icon?: string; mono?: string }
+export const LANGS: Skill[] = [
+  { n: 'Python', icon: 'python' }, { n: 'JavaScript', icon: 'javascript' }, { n: 'C', icon: 'c' }, { n: 'C++', icon: 'cplusplus' },
+  { n: 'C#', mono: 'C#' }, { n: 'Java', icon: 'openjdk' }, { n: 'Go', icon: 'go' }, { n: 'SQL', mono: 'SQL' },
+  { n: 'HTML', icon: 'html5' }, { n: 'CSS', icon: 'css' },
 ]
-export const SKILLS_B: Skill[] = [
-  { t: 'RE', n: 'React', c: '#61dafb' }, { t: 'NX', n: 'Next.js', c: '#eef1f6' }, { t: 'DJ', n: 'Django', c: '#44b78b' },
-  { t: '3D', n: 'Three.js', c: '#eef1f6' }, { t: 'YO', n: 'YOLOv8', c: '#00ffff' }, { t: 'CV', n: 'OpenCV', c: '#5c3ee8' },
-  { t: 'UN', n: 'Unity', c: '#c9d6e8' }, { t: 'AS', n: 'Android Studio', c: '#3ddc84' }, { t: 'BL', n: 'Blender', c: '#ff8a3d' },
-  { t: 'GH', n: 'Git and GitHub', c: '#ff5a78' }, { t: 'LX', n: 'Linux', c: '#ffb94d' },
+export const TOOLS: Skill[] = [
+  { n: 'React', icon: 'react' }, { n: 'Next.js', icon: 'nextdotjs' }, { n: 'Node.js', icon: 'nodedotjs' }, { n: 'Django', icon: 'django' },
+  { n: 'Three.js', icon: 'threedotjs' }, { n: 'OpenCV', icon: 'opencv' }, { n: 'YOLOv8', mono: 'YOLO' }, { n: 'Unity', icon: 'unity' },
+  { n: 'Android Studio', icon: 'androidstudio' }, { n: 'Blender', icon: 'blender' }, { n: 'Git', icon: 'git' }, { n: 'GitHub', icon: 'github' }, { n: 'Linux', icon: 'linux' },
 ]
+export const LAKES = ['Imja Tsho', 'Tsho Rolpa', 'Thulagi', 'Lower Barun', 'Lumding', 'Hongu']
 
 export type Project = {
   id: string; title: string; body: string; tags: string[]; note?: string
@@ -29,7 +28,7 @@ export const PROJECTS: Project[] = [
     id: 'sar', title: 'SAR Cosmos', art: 'sar', span: 'c12',
     body: 'A 3D Himalaya you can fly through, built to watch Nepal’s glacial lakes. It pairs Landsat history with NISAR radar, which sees through monsoon cloud. Lake areas shown are published measurements; the satellite pipelines are written and tested and wait for their first live run. It tracks growth. It does not forecast floods.',
     tags: ['NISAR radar', 'Landsat 5 to 9', '6 lakes', 'Three.js', 'Cosmo assistant'],
-    note: 'Team lead with Aarambha Ghimire and Saurav Bhattrai. 3rd Runner Up, NASA Space Apps 2026, Bhaktapur.',
+    note: 'Team lead with Aarambha Ghimire and Saurav Bhattrai. NASA Space Apps 2026 Global Nominee.',
     links: [{ label: 'Live site', href: 'https://shivamdual.github.io/sar-cosmos/' }, { label: 'Code', href: 'https://github.com/ShivamDual/sar-cosmos' }],
   },
   {
@@ -59,9 +58,9 @@ export const PROJECTS: Project[] = [
 ]
 
 export const CERTS = [
-  { src: '/img/cert-runner-up.jpg', alt: '3rd Runner Up certificate, NASA Space Apps 2026, team SAR Cosmos', title: '3rd Runner Up', sub: 'NASA Space Apps 2026, Khwopa Engineering College, with team SAR Cosmos' },
+  { src: '/img/cert-runner-up.jpg', alt: 'NASA Space Apps 2026 local event certificate, team SAR Cosmos', title: 'NASA Space Apps Global Nominee', sub: 'Placed 4th of 53 teams at the Bhaktapur local event with team SAR Cosmos, and selected as a Global Nominee' },
   { src: '/img/cert-galactic.jpg', alt: 'Galactic Problem Solver certificate', title: 'Galactic Problem Solver', sub: 'NASA Space Apps Challenge 2026, 14 to 15 November' },
-  { src: '/img/cert-glocal.jpg', alt: 'Glocal’s 20 Under 20 certificate', title: 'Glocal’s 20 Under 20', sub: 'Recognised as an early change maker, 2026' },
+  { src: '/img/cert-glocal.jpg', alt: 'Glocal’s 20 Under 20 certificate', title: 'Glocal’s Top 20 Under 20', sub: 'Selected among the 2026 early change makers' },
 ]
 export const MORE = [
   { t: 'Astrophysics competition, Kathmandu', d: 'Captained a team of three to Runner-up, November 2025.' },

@@ -4,7 +4,7 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL('https://portfolio-ibd7.netlify.app'),
   title: 'Shivam Prasad Raut',
-  description: 'Student developer in Kathmandu. Builds SAR Cosmos, FoodCheck AI, Shiksha and CyberSuraksha. NASA Space Apps 2026 3rd Runner Up.',
+  description: 'Student developer in Kathmandu. Builds SAR Cosmos, FoodCheck AI, Shiksha and CyberSuraksha. NASA Space Apps 2026 Global Nominee.',
   openGraph: { title: 'Shivam Prasad Raut', description: 'Software for glacial lake floods, school learning, food waste and online scams.', type: 'website', images: ['/img/sar-logo.png'] },
 }
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#060d1c' }
