@@ -1,21 +1,25 @@
+'use client'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { LANGS, TOOLS, type Skill } from '@/constants/data'
 
-const Wall = ({ items }: { items: Skill[] }) => (
-  <div className="wall">
-    {items.map((s, i) => (
-      <Reveal key={s.n} delay={i * 0.035}><div className="tile"><Icon s={s} /><span>{s.n}</span></div></Reveal>
+const Grid = ({ items }: { items: Skill[] }) => (
+  <div className="sk">
+    {items.map((s) => (
+      <div className="cell" key={s.n}
+        onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', e.clientX - r.left + 'px'); e.currentTarget.style.setProperty('--my', e.clientY - r.top + 'px') }}>
+        <Icon s={s} size={34} /><span>{s.n}</span>
+      </div>
     ))}
   </div>
 )
 export default function Skills() {
   return (
-    <section className="sec" id="skills"><div className="wrap">
-      <Reveal><span className="kick">Toolbox</span></Reveal>
-      <Reveal><h2>Languages and tools I build with</h2></Reveal>
-      <h3 className="sub">Languages</h3><Wall items={LANGS} />
-      <h3 className="sub">Tools and platforms</h3><Wall items={TOOLS} />
+    <section className="sec" id="toolbox"><div className="wrap">
+      <Reveal><span className="tag">02 / Toolbox</span></Reveal>
+      <Reveal><h2>What I build <em>with</em></h2></Reveal>
+      <Reveal><h3 className="sub">Languages</h3></Reveal><Reveal><Grid items={LANGS} /></Reveal>
+      <Reveal><h3 className="sub">Tools and platforms</h3></Reveal><Reveal><Grid items={TOOLS} /></Reveal>
     </div></section>
   )
 }

@@ -75,3 +75,15 @@ export const JOURNEY = [
   { when: 'Feb to Apr 2025', t: 'Technical Instructor, coaching centre, Mirchaiya', d: 'Daily two-hour classes in programming and applied tools, including 3D modelling and simple AI automation.' },
   { when: 'Nov to Dec 2025', t: 'Volunteer Instructor, Government Higher Secondary Technical School, Karjanha', d: 'Twelve days, two hours a day, teaching coding and maths basics to high school students.' },
 ]
+
+export const AWARDS = [
+  { t: 'NASA Space Apps Challenge 2026', d: 'Global Nominee. Placed 4th of 53 teams at the Bhaktapur local event with SAR Cosmos.', when: 'Nov 2026' },
+  { t: 'Glocal’s Top 20 Under 20', d: 'STEM and Tech Innovation category, selected from 791 applicants.', when: 'Sep 2026' },
+  { t: 'Astrophysics competition, Kathmandu', d: 'Captained a team of three to Runner-up.', when: 'Nov 2025' },
+  { t: 'International Youth Math Challenge 2026', d: 'Qualified for the Pre-Final Round.', when: 'Oct 2026' },
+  { t: 'International Physics Competition 2026', d: 'Cleared the Qualification Round. Submission featured among 15.', when: '2026' },
+  { t: 'IYNA Journal', d: 'Invited to publish my neuroethics essay on neurorights and AI-inferred mental states. Under review.', when: 'Oct 2026' },
+]
+export const META: Record<string, string> = {
+  sar: 'Team lead, NASA Space Apps', shiksha: 'Offline STEM glossary', food: 'Computer vision', cyber: 'Digital safety', splasob: 'Android game',
+}

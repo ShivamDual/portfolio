@@ -1,9 +1,10 @@
 import Terrain from '@/components/Terrain'
+import Cursor from '@/components/Cursor'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
 import Skills from '@/components/Skills'
-import Radar from '@/components/Radar'
+import Signature from '@/components/Signature'
 import Projects from '@/components/Projects'
 import Recognition from '@/components/Recognition'
 import Journey from '@/components/Journey'
@@ -13,12 +14,13 @@ export default function Page() {
   return (
     <>
       <Terrain />
+      <Cursor />
       <Navbar />
       <main>
         <Hero />
         <About />
         <Skills />
-        <Radar />
+        <Signature />
         <Projects />
         <Recognition />
         <Journey />

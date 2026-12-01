@@ -1,14 +1,8 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { fbm, vn } from '@/lib/noise'
 
-const hash = (x: number, y: number) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s) }
-const vn = (x: number, y: number) => {
-  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi
-  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf)
-  return hash(xi, yi) * (1 - u) * (1 - v) + hash(xi + 1, yi) * u * (1 - v) + hash(xi, yi + 1) * (1 - u) * v + hash(xi + 1, yi + 1) * u * v
-}
-const fbm = (x: number, y: number) => { let a = 0.5, f = 1, s = 0; for (let i = 0; i < 5; i++) { s += a * vn(x * f, y * f); f *= 2; a *= 0.5 } return s }
 /** A wandering valley between high ridges. */
 const H = (x: number, z: number) => {
   const d = Math.abs(x - Math.sin(z * 0.035) * 9)
@@ -30,7 +24,7 @@ export default function Terrain() {
     try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !small }) }
     catch { document.documentElement.classList.add('nogl'); return }
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2))
-    const BG = 0x060d1c
+    const BG = 0x070d18
     renderer.setClearColor(BG)
     const scene = new THREE.Scene()
     scene.fog = new THREE.FogExp2(BG, small ? 0.0095 : 0.0078)

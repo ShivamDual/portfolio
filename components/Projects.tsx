@@ -1,10 +1,11 @@
-import Card from './Card'
+'use client'
+import { useEffect, useRef, useState } from 'react'
 import Reveal from './Reveal'
-import { PROJECTS, type Project } from '@/constants/data'
+import { PROJECTS, META, type Project } from '@/constants/data'
 
 function Art({ p }: { p: Project }) {
   switch (p.art) {
-    case 'sar': return <div className="art"><img className="bn" src="/img/sar-banner.svg" alt="SAR Cosmos: a galaxy, a nebula and the Himalaya seen from orbit" /><img className="logo" src="/img/sar-logo.png" alt="SAR Cosmos mission patch" /></div>
+    case 'sar': return <div className="art"><img className="bn" src="/img/sar-banner.svg" alt="SAR Cosmos: the Himalaya seen from orbit" /><img className="logo" src="/img/sar-logo.png" alt="SAR Cosmos mission patch" /></div>
     case 'shots': return <div className="art"><div className="shots">{['home', 'term', 'dash'].map((n) => <img key={n} src={`/img/shiksha-${n}.jpg`} alt={`Shiksha ${n} screen`} />)}</div></div>
     case 'photo': return <div className="art"><img src="/img/splasob.jpg" alt="Splasob game background" /></div>
     case 'food': return (
@@ -23,27 +24,53 @@ function Art({ p }: { p: Project }) {
 }
 
 export default function Projects() {
+  const [open, setOpen] = useState<string | null>('sar')
+  const [hover, setHover] = useState<string | null>(null)
+  const pv = useRef<HTMLDivElement>(null)
+  const pos = useRef({ x: 0, y: 0, cx: 0, cy: 0 })
+
+  useEffect(() => {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    let raf = 0
+    const move = (e: PointerEvent) => { pos.current.x = e.clientX; pos.current.y = e.clientY }
+    const loop = () => {
+      const p = pos.current; p.cx += (p.x - p.cx) * 0.14; p.cy += (p.y - p.cy) * 0.14
+      if (pv.current) pv.current.style.transform = `translate3d(${p.cx + 36}px,${p.cy - 120}px,0) rotate(${(p.x - p.cx) * 0.04}deg)`
+      raf = requestAnimationFrame(loop)
+    }
+    addEventListener('pointermove', move); raf = requestAnimationFrame(loop)
+    return () => { removeEventListener('pointermove', move); cancelAnimationFrame(raf) }
+  }, [])
+
   return (
     <section className="sec" id="work"><div className="wrap">
-      <Reveal><span className="kick">Projects</span></Reveal>
-      <Reveal><h2>Things I’ve built</h2></Reveal>
-      <div className="grid">
+      <Reveal><span className="tag">04 / Work</span></Reveal>
+      <Reveal><h2>Things I’ve <em>built</em></h2></Reveal>
+      <div className="idx">
         {PROJECTS.map((p, i) => (
-          <Reveal key={p.id} delay={(i % 2) * 0.06} className={p.span}>
-            <Card className={`${p.span === 'c12' ? 'feat' : ''}`} flat={p.span === 'c12'}>
-              <Art p={p} />
-              <div className="body">
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-                <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
-                {p.note && <p style={{ color: 'var(--muted)', fontSize: 15 }}>{p.note}</p>}
-                <div className="links">{p.links.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}</div>
-              </div>
-            </Card>
+          <Reveal key={p.id}>
+            <article className={`row${open === p.id ? ' open' : ''}`}>
+              <button className="rowbtn" aria-expanded={open === p.id} data-cursor={open === p.id ? 'Close' : 'Open'}
+                onClick={() => setOpen(open === p.id ? null : p.id)}
+                onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHover(p.id) }} onPointerLeave={() => setHover(null)}>
+                <span className="n">0{i + 1}</span><h3>{p.title}</h3><span className="meta">{META[p.id]}</span><span className="plus" />
+              </button>
+              <div className="panel"><div><div className="pbody">
+                <div className="pa"><Art p={p} /></div>
+                <div>
+                  <p>{p.body}</p>
+                  <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+                  {p.note && <p className="note">{p.note}</p>}
+                  <div className="links">{p.links.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}</div>
+                </div>
+              </div></div></div>
+            </article>
           </Reveal>
         ))}
       </div>
-      <p style={{ color: 'var(--muted)', fontSize: 15, maxWidth: '54ch', margin: '36px 0 0' }}>The lake behind this page rises as you scroll. That is what a glacial lake outburst does, and what SAR Cosmos exists to watch.</p>
+      <div className={`pv${hover && open !== hover ? ' on' : ''}`} ref={pv} aria-hidden="true">
+        {PROJECTS.map((p) => <div key={p.id} className={`layer${hover === p.id ? ' on' : ''}`}><Art p={p} /></div>)}
+      </div>
     </div></section>
   )
 }
